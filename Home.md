@@ -1,0 +1,117 @@
+# 1 - Présentation du projet
+##  1.1. Contexte et visée pédagogique
+Les cas de déclinaisons représentent une des principales difficultés de l’allemand pour des apprenant·e·s du français et autres langues romanes. Cette désignation fait référence aux paradigmes flexionnels des constituants de syntagmes nominaux en fonction du rôle exercé par lesdits syntagmes dans la phrase : le pronom, l’adjectif, le déterminant ou encore le nom commun peuvent recevoir un suffixe ou un autre suivant qu’ils appartiennent au sujet, au complément d’objet direct ou indirect (entre autres). La forme du suffixe varie suivant le genre, le nombre et la fonction attribués au syntagme. Dans le cas de l’adjectif, une opposition supplémentaire (flexion “faible” ou “forte”) s’ajoute aux précédentes selon que le syntagme soit introduit ou non par un déterminant porteur de la marque de flexion.
+
+La compréhension des cas de déclinaison implique donc l’analyse du rôle des syntagmes dans la phrase, mais aussi la prise en compte de la préposition qui précède, ou du verbe de rattachement… autant de critères qui rendent le choix du cas, et par extension la flexion des éléments du syntagme, complexe.
+
+_(Ex 1)  J’aide ma petite soeur : Ich helfe meiner kleinen Schwester._
+
+Un locuteur français traduirait intuitivement par : * Ich helfe meine kleine Schwester.
+Le cas datif est déterminé par le verbe ‘aider’ (helfen) et s’applique non seulement au déterminant mais également à l’adjectif (les flexions sont rarement visibles sur les noms).
+
+##  1.2. Problématique et public visé
+L’objectif de l’application est de faciliter l’apprentissage des cas de déclinaison s’appliquant à des syntagmes nominaux en contexte, suivant les différents facteurs de flexion. Le genre et le nombre relevant principalement de la mémorisation du vocabulaire, les activités proposées se focalisent sur les aspects syntaxiques. Le choix du cas de déclinaison adapté est un challenge rencontré dès les premiers temps de l’apprentissage et pour lequel des lacunes peuvent persister jusqu’à des niveaux avancés, faisant que le public visé correspond à une population assez large avec pour point commun de ne pas avoir l’allemand comme langue maternelle. La présentation du site, les consignes et les analyses des déclinaisons étant en français, l’utilisateur·trice de l’application doit avoir des bases en français.
+
+##  1.3 Apports du TAL
+L’utilisation d’outils du TAL pour créer les activités permet une plus grande liberté dans celles-ci, car de nombreux traitements linguistiques sont faits automatiquement, comme l’attribution de traits morphologiques, des POS-tag, ou de l’analyse en dépendance. Cela facilite donc l’analyse d’un texte libre entré par un utilisateur. Cela permet également de faire évoluer l’application sans pour autant repartir à zéro à chaque fois : l’ajout de nouveaux exercices peut se faire en augmentant ‘simplement’ les ressources, sans qu’il soit nécessaire de modifier fortement les codes de fonctionnement.
+
+# 2 - La solution proposée
+Comme nous l’avons précédemment mentionné, le besoin identifié concerne un public relativement large. Il serait cependant difficile de s’adresser à l’ensemble des niveaux d’apprentissage avec un type d’activité unique, raison pour laquelle nous avons décidé de produire deux activités : un outil d’analyse mettant en évidence l’usage des cas de déclinaison en contexte natif, ainsi qu’un exercice d’application dans lequel la production est suffisamment restreinte pour que des apprenant·e·s de niveau relativement faible puisse s’entraîner avec. 
+ 
+## 2.1 Ressources utilisées pour les activités
+Afin de développer ces activités, nous nous sommes appuyées sur les deux librairies python que sont Django et spaCy. Django nous a permis de mettre en place le projet, de créer et lier les différents éléments du site web, qu’ils soient des fichiers HTML, des fonctions javascript ou des modules de traitement en python. Les informations linguistiques relatives aux textes manipulés sont extraites à l’aide de spaCy, un outil de traitement automatique des langues proposant des chaînes de traitement pré-entraînées pour différentes langues parmi lesquelles figurent l’allemand. Nous exploitons les sorties produites par les éléments suivants de la chaîne de traitement médium (de_core_news_md) pré-entraînée sur le corpus TIGER :
+-	tokenizer (tokenisation des unités minimales du texte en entrée);
+-	morphologizer (extraction des informations morphologiques pour chaque token, dont le genre, le nombre et le cas de déclinaison);
+-	parser (analyse des dépendances syntaxiques entre les tokens).
+Les textes de démonstration sont tirés de contes pour enfants (Der König vom goldenen Berg, Die Bienenkönigin et Die Bremer Stadtmusikanten) ainsi que de la page wikipédia allemande sur le thème de la linguistique. Pour les besoins spécifiques de l’analyse de textes, une liste de verbes au comportement particulier a été extraite d’une ressource pdf issue du site pons.com (origine exacte citée dans les références). Le corpus de textes pour l’exercice à trous est issu du site lingua.com, allemand.org, et de livres méthodes d’allemand (cf références). La ressource pour les déterminants det.csv a été créée à partir de l’annexe wiktionnaire sur les déterminants allemands et la ressource pour les pronoms pron.csv à partir de allemandfacile.com.
+
+##  2.2 Analyseur de texte
+Disponible sur la page titrée “Une histoire de déclinaisons”, cette première activité est plutôt un outil de compréhension qu’un réel exercice. Une notion peut difficilement être maîtrisée si elle n’est pas comprise, et il nous a par conséquent semblé intéressant, du point de vue de l’apprenant·e, d’obtenir des éléments d’explication sur la forme que peuvent prendre les unités lexicales d’un texte authentique, produit par des natifs de la langue. Afin d’utiliser l’analyseur de textes, un·e apprenant·e renseigne quelques lignes rencontrées dans un document authentique et clique sur “Analyser!”. Le texte est alors analysé à l’aide de spaCy et ré-affiché dans un cadre en bas de page, où l’utilisateur·trice est invité à cliquer sur les unités pour lesquelles un cas de déclinaison a été trouvé. Ces dernières sont mises en évidence à l’aide d’un code couleur basé sur les différents cas présents dans la langue allemande. 
+Chaque sélection d’une unité lexicale déclenche une série de vérifications sur son contexte d’emploi, et un message s’affiche finalement pour détailler ce contexte à l’utilisateur·trice. Ledit message indique bien sûr le cas de déclinaison en présence, mais aussi le genre et le nombre du syntagme nominal, l’impact éventuel d’une préposition, d’un verbe ou encore de la fonction occupée dans la phrase.
+
+##  2.3 Exercice de texte à trous
+Cet exercice vise un public débutant à intermédiaire, c’est pourquoi les deux choix suivants ont été faits.
+- Le premier choix a été la modalité de l’exercice : des listes déroulantes avec plusieurs réponses proposées. Chaque liste déroulante contient les quatres déclinaisons possibles pour chaque déterminant ou pronom du texte qui a pu être analysé. Les déclinaisons sont colorées suivant le même code couleur que celui de l’outil d’analyse de texte précédent. L’utilisateur·trice devra sélectionner les bonnes réponses et non les saisir. Une fois les réponses de l’exercice sélectionnées, il ou elle va cliquer sur le bouton “Valider”. Suite à ce clic, à côté de chaque liste déroulante un feedback est donné : une coche verte pour une bonne réponse ou une croix rouge pour une mauvaise réponse. Nous avons décidé de ne pas attribuer de score, afin que cet exercice soit perçu comme un soutien, dans la continuité de l’outil d’analyse de texte.
+- Le second choix concerne la sélection des textes du corpus en fonction du niveau. Les textes sélectionnés correspondent au niveau A1, A2, B1 ou B2 du cadre européen de référence pour les langues (CECRL). Les exercices sont jouables automatiquement du niveau le plus facile (A1) au niveau le plus difficile (B2). Cependant l’utilisateur·trice peut accéder à tout moment à n’importe quel autre exercice, qui sont organisés dans quatre menus déroulants par niveau. Le titre du texte utilisé pour l’exercice ainsi que son niveau est affiché. Il n’est pas nécessaire de compléter entièrement un exercice ou d’avoir choisi toutes les bonnes réponses pour changer d’exercice.
+L’avantage de cet exercice de texte à trous est qu’il est possible d’augmenter le nombre d’exercices en ajoutant simplement de nouveaux textes au corpus, cela sans avoir besoin de modifier le programme.
+ 
+# 3 - Retour sur Projet 
+
+ ## 3.1 Limites et critiques des outils
+Bien que très utile et pratique pour le développement de la présente application, spaCy n’est pas infaillible et plusieurs erreurs de traitements ont pu être observées au travers de nos divers tests d’utilisation. 
+Ces tests ont notamment mis en évidence le fait que déterminants numéraux (“zwei” deux, “drei” trois, …) ne sont pas considérés comme porteurs d’un cas de déclinaison par spaCy malgré leur appartenance à un syntagme nominal. Il est possible que l’absence de suffixation pour ces déterminants explique au moins partiellement ce résultat. 
+La forme de certains noms semblent perturber l’analyse de spaCy lors de l’identification des traits morphologiques. Nous avons constaté plusieurs erreurs sur le trait de nombre, avec des noms singuliers étiquetés comme étant au pluriel. L’attribution des cas est également affectée dans certains contextes, et ce malgré les indices donnés par le déterminant avec lequel ils devraient pourtant s’accorder. Ainsi observe-t-on une succession incohérente accusatif-datif au sein d’un syntagme nominal analysé par l’outil, quand seul l’accusatif devrait être repéré : 
+
+_(Ex.2) Sie zogen alle drei miteinander fort und kamen an einenaccusatif Ameisenhaufendatif._
+Ils partirent tous les trois et arrivèrent à une fourmilière.
+
+De plus, nous observons également des lemmatisations non homogènes pour les pronoms, ce qui complique la formation de leurs ressources associées.
+
+_(Ex.3) Ichlemme=ich bin. Dulemme=du bist. Erlemme=ich ist. Eslemme=ich ist. Sielemme=ich ist. Wirlemme=ich sind. Ihrlemme=mein Seid. Sielemme=ich sind._
+Je suis. Tu es. Il est. Cela est. Elle est. Nous sommes. Vous êtes. Ils sont. 
+
+Les pronoms personnels ont comme lemme “Ich”(1e pers. du sg), sauf “Du”(Tu) et “Ihr”(vous). Dans l’exemple 3 ci-dessus “Ihr” a comme lemme le déterminant possessif “mein”(mon), probablement car il est confondu avec son homonyme déterminant possessif “ihr”(son). Nous utilisons donc l’information du nombre (“Sing” ou “Plur”) pour former les ressources sur les pronoms. Cependant dans certains cas spaCy ne donne pas d’information sur le nombre du pronom, ce qui empêche la création de la liste déroulante avec les déclinaisons du pronom.
+Enfin, beaucoup d’incohérences ont été observées au niveau de l’analyse syntaxique. Il arrive bien sûr que celles-ci ne soient que la conséquence directe d’erreurs produites dans des constituants antérieurs de la chaîne de traitement, comme nous avons pu le constater avec l’adverbe herum. Précédé d’un syntagme nominal duquel il était faussement (et étrangement) considéré comme la tête, cet adverbe s’était avéré être étiqueté comme préposition lors d’un de nos tests, ce qui avait probablement empêché le parser de trouver la dépendance adéquate. Il arrive également que l’analyse syntaxique de spaCy soit responsable de nouvelles erreurs. Pour autant que nous ayons pu le constater jusqu’à présent, ces erreurs ne semblent avoir un impact sur les activités développées que dans le cas du génitif, et se répartissent en deux cas de figure. Dans le premier, un nombre très limité de verbes transitifs allemand impose le génitif à leur second argument, chose que nous peinons à mettre en évidence dans l’activité d’analyse de textes car spaCy interprète plutôt la succession des deux arguments comme une complémentation du premier syntagme par le second et ne voit donc qu’un seul complément du verbe (voir exemple 4). Dans le second cas de figure, le phénomène inverse est observé : le parser de spaCy associe alors un second argument (décliné au génitif) au verbe principal quand le syntagme concerné est en réalité une complémentation du premier (voir exemple 5).
+
+_(Ex.4) Man habe den Fahrer des Diebstahls verdächtigt._
+ On aurait soupçonné le chauffeur du vol.
+
+_(Ex. 5) Er ist voll wilder Hunde._
+Il est plein de chiens sauvages.
+
+ ## 3.2 Difficultés rencontrées
+Une des premières difficultés rencontrées à été d’accéder convenablement aux différents traits morphologiques identifiés par spaCy. Quelques recherches se sont avérées nécessaires puisque la structure qui stocke ces informations venait tout juste d’évoluer.    
+
+### 3.2.1 Difficultés spécifiques à l’analyseur de texte
+Durant le développement de l’analyseur de texte, la compréhension et l'appropriation de certaines étiquettes attribuées par spaCy ont rapidement représenté un premier challenge. En effet, si les valeurs données aux traits morphologiques ou à la catégorie morpho-syntaxique nous étaient déjà familières, les étiquettes associées aux relations de dépendances, définies en allemand à partir du corpus TIGER, nous étaient totalement nouvelles et sont à l’origine de nombreux tests.
+
+Toujours dans le thème des dépendances, la grande diversité et la récursivité potentiellement infinie des structures syntaxiques nous a également donné matière à réflexion  lorsqu’il était question de trouver la tête de syntagmes nominaux. 
+Comme nous l’avons expliqué dans la partie précédente, un certain nombre d’erreurs d’analyses commises  par spaCy concernent les unités déclinées au génitif et leur rattachement à un verbe au comportement particulier. Ces erreurs, et la recherche des verbes de rattachement dans la phrase de manière générale, ont représenté une difficulté particulière dans le développement de l’analyseur et après considération des divers cas de figure ainsi que de leur fréquence limitée, nous avons opté pour une solution simplifiée basée sur nos connaissances et sur l’hypothèse (optimiste mais erronée) que  l'analyse de spacy serait parfaitement fiable.
+
+ La dernière difficulté, mais pas des moindre, résidait dans la formulation des explications retournée à l’utilisateur·trice. Ces dernières ne devaient pas être trop longues, mettre en évidence les éléments importants tout en limitant le risque de fournir une information erronée. Nous avons par ailleurs évité, pour autant que cela nous a été possible, de mentionner certaines notions de syntaxe afin que le message soit compris peu importe le niveau académique et le nombre d’années écoulées depuis la dernière séance de grammaire.
+
+### 3.2.2 Difficultés spécifiques au texte à trous
+ Pour les déterminants, nous utilisons les lemmes de chaque déterminant comme clé dans notre tableau associatif qui contient leurs différentes déclinaisons. Cette structure de données permet d’accéder rapidement aux déclinaisons correspondant au déterminant analysé en utilisant son lemme. Nous souhaitions utiliser le même procédé pour les pronoms, malheureusement la lemmatisation des pronoms étant trop inconstante, nous avons été contraintes d’utiliser une structure de données plus lente composée de deux listes. La première liste contient les différentes déclinaisons des pronoms singuliers, et la seconde celles des pronoms pluriels. Pour trouver les différentes déclinaisons du pronom analysé, il est nécessaire de parcourir les éléments d’une de ces deux listes, jusqu’à atteindre l’élément recherché.
+
+ L’exercice utilise seulement deux des quatre catégories déclinables. Les déterminants et les pronoms ont été privilégiés car ce sont des catégories fermées, il était donc plus facile d’effectuer des tests du programme avec ces catégories, afin d’éviter de produire des formes de déclinaisons fausses. De plus, les différences morphologiques entre les déclinaisons d’un même terme sont plus importantes pour les déterminants et les pronoms que pour les noms et les adjectifs, les erreurs d’usage sont donc plus facilement repérables par les interlocuteurs.
+
+D’un point de vue pédagogique, nous avons privilégié la précision au rappel. En effet, nous préférons avoir des déterminants et des pronoms qui ne soient pas transformés en listes déroulantes, plutôt que de présenter des listes déroulantes avec les mauvaises déclinaisons aux apprenant·e·s.
+
+##  3.3 Perspectives d‘amélioration
+  ### 3.3.1 Analyse de textes natifs
+Nous avions anticipé qu’il serait difficile d’expliquer les critères sémantiques impliqués dans le choix de cas (de déclinaisons) comme cela s’observe avec certaines prépositions qui peuvent introduire une information de position ou de mouvement suivant la phrase dans laquelle elles s’insèrent (voir exemple 6). Le type de l’information obtenu doit alors être déduit du cas employé et du sens du verbe conjugué, tâche pour laquelle une analyse en dépendance n’est pas suffisante. Dans l’état actuel de l’activité d’analyse des textes, nous nous contentons de considérer la préposition comme responsable de la flexion du syntagme auquel elle est liée, et procédons de la même manière avec le verbe de rattachement lorsqu’il n’y a pas de préposition. Si cette explication est correcte, elle n’est pas complète et il serait intéressant d’améliorer ce point à l’avenir.
+
+_(Ex.6) Steffi lebt in dieser Stadt;_ (Steffi vit dans cette ville.)
+_Steffi ist in diese Stadt gezogen._ (Steffi a déménagé dans cette ville.)
+
+Il serait globalement très intéressant d’approfondir les explications données à l’aide d’éléments de sens puisque les flexions nominales aident à exprimer certaines idées. Cela impliquerait cependant l’implémentation d’une ressource spécifique puisque ce type d’analyse va au-delà des services que peut fournir spaCy.
+
+Pour ce qui est des informations déjà intégrées dans le message, la gestion des adjectifs pourrait être améliorée de manière à mieux mettre en évidence les deux paradigmes de flexion applicables. Dans l’état actuel du module, seule la flexion ‘forte’ est signalée à l’utilisateur lorsque l’adjectif appartient à un syntagme dénué de déterminants. Si les formes de flexions “faibles” sont les plus fréquentes à la suite d’un déterminant, la chose se complexifie quelque peu lorsque celui-ci est indéfini ou possessif. L’adjectif se retrouve en effet fléchi sous une forme “forte” pour certains cas et genres qui n’engendrent pas de marquage explicite sur le déterminant. De façon similaire au français, l’allemand admet enfin un certain nombre d’exceptions au principe même de flexion adjectival : le nom de certaines couleurs, par exemple, ne sont jamais fléchis. Autant de particularités qu’il serait intéressant de signaler à l’apprenant·e pour assurer une meilleure compréhension des formes observées.
+
+  ### 3.3.2 Texte à trous
+ Actuellement l’exercice porte sur les déclinaisons des déterminants et des pronoms. Il serait intéressant d’ajouter les deux autres catégories de mots qui se déclinent, les noms et les adjectifs, dans les ressources. Pour les noms et les adjectifs, il serait possible d’utiliser un dictionnaire contenant leurs formes déclinées permettant de former les listes déroulantes. Il serait également possible d’utiliser un système de règles pour former les formes déclinées, en prenant en compte les irrégularités.
+
+Dans le cas d’un ajout de nouvelles catégories aux ressources, il serait nécessaire de contrôler le nombre de listes déroulantes créées dans l’exercice, afin que celui-ci reste suffisamment lisible par l’utilisateur·trice. Il faudrait également être en mesure de combiner des listes déroulantes, dans le cas d’un déterminant suivi d’un nom, d’un déterminant suivi nom suivi d’un adjectif, etc., afin de conserver une bonne ergonomie de l’exercice.
+
+Il serait également intéressant d’implémenter une fonctionnalité à la fin de l’exercice à trous, qui utiliserait l’outil d’analyse de texte pour obtenir des explications sur les déclinaisons correctes des listes déroulantes.
+
+  ### 3.3.3 Autre(s) exercice(s) envisagé(s)
+L’idée originelle était de développer deux exercices en plus de l’analyse de texte, ce qui a malheureusement été compromis faute de temps. La seconde activité d’entraînement envisagée se serait adressée à des apprenant·e·s de niveau plus élevé par rapport aux textes à trous, de manière à pouvoir proposer des activités de compréhension et de pratique pour le plus grand nombre. Nous aurions envisagé une activité de traduction vers l’allemand de phrases prédéfinies pour lesquelles la déclinaison au sein des syntagmes nominaux aurait été vérifiée automatiquement et aurait donné lieu à un feedback (localisation de l’erreur et correction) le cas échéant.
+
+Il est bien évidemment possible de produire de nombreux exercices de la sorte, avec plus ou moins de focus sur un aspect donné de la notion comme le font d’ailleurs beaucoup de plateformes en ligne, mais la quantité n’était pas ce qui motivait notre idée. Cette troisième et dernière activité aurait été complémentaire aux deux autres pour former une vue d’ensemble de la notion sans trop dépendre des compétences de l’apprenant·e, et c’est en cela qu’elle nous aurait paru intéressante à intégrer dans le résultat final. 
+
+# 4 - Références
+- Django (Version 3.2) [Computer Software]. (2021). Retrieved from https://www.djangoproject.com/.
+- familie.de. (21/12/2014). Der König vom goldenen Berg. Consulté le 29/12/2021, à l’adresse : https://www.familie.de/kleinkind/maerchen/der-koenig-vom-goldenen-berg-grimms-maerchen/
+- familie.de. (21/07/2014). Die Bienenkönigin. Consulté le 29/12/2021 à l’adresse : https://www.familie.de/kleinkind/maerchen/die-bienenkoenigin-grimms-maerchen/
+- familie.de. (21/07/2014). Die Bremer Stadtmusikanten. Consulté le 29/12/2021, à l’adresse : https://www.familie.de/kleinkind/maerchen/die-bremer-stadtmusikanten-grimms-maerchen/
+- Honnibal, M., Montani, I., Van Landeghem, S. & Boyd, A. (2020). spaCy: Industrial strength Natural Language Processing in Python. https://doi.org/10.5281/zenodo.5648257
+- Koithan, U., Schmitz, H., Sieber, T., Sonntag, R., & Lösche, R. P. (2015). Aspekte neu : Mittelstufe Deutsch B2. Klett.
+- Les déclinaisons en allemand – Noms, articles, pronoms, adjectifs. (2020). deutsch.lingolia.com. Consulté le 8/12/2021, à l’adresse : https://deutsch.lingolia.com/fr/grammaire/les-declinaisons
+- Lingua.com, German Texts for Beginners, Consulté le 02/01/2022, à l’adresse : https://lingua.com/german/reading/
+- Métrich, R., & Larrory-Wunder, A. (2014). L’allemand pour tous (Bescherelle éd.). Hatier.
+- PONS GmbH. (s. d.). Verben mit Dativ- und Akkusativobjekt. Pons. Consulté le 5/12/2021, à l’adresse : https://de.pons.com/daten/pdf/Praxis-Grammatik/04_Verben_mit_Dativ-_und_Akkusativobjekt.pdf
+- Roemer, M., & Goussé, J. L. (2015). L’allemand. Assimil.
+- Sprachwissenschaft. (25/04/2002). Wikipedia. Consulté le 29/12/2021, à l’adresse : https://de.wikipedia.org/wiki/Sprachwissenschaft 
+- TIGER Project. 2003. TIGER Annotationsschema. Manuscript. Universität des Saarlands, Universität Stuttgart, Universität Potsdam.
+- Wiktionnaire, Annexe:Grammaire en allemand/Déterminants,  Consulté le 02/01/2022, à l’adresse : https://fr.wiktionary.org/wiki/Annexe:Grammaire_en_allemand/D%C3%A9terminants 
